@@ -8,7 +8,7 @@
 <meta name="description" content="Emma Dinh (Dinh Thuy Van Anh) — Brand & Product Marketing: new product development, go-to-market strategy and brand positioning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --mocha:#4a332d;
@@ -453,6 +453,71 @@ a.r:hover{transform:translateX(4px)}
 .btn{background:var(--glacier);color:var(--mocha)}
 .btn:hover{background:#efebe3}
 
+/* ---------- cover order ---------- */
+.hero .sig{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(3rem,7vw,5.6rem);line-height:1;color:var(--glacier);margin-top:4px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero .hook{margin-top:18px;font-family:'Outfit',sans-serif;font-weight:500;font-size:clamp(1.15rem,2.4vw,1.75rem);line-height:1.3;color:#efebe3}
+.hero .sub{margin-top:22px}
+/* ---------- featured work: one line labels ---------- */
+.index-item .t{white-space:nowrap;font-size:clamp(.95rem,1.55vw,1.3rem)}
+/* ---------- result text: regular weight ---------- */
+.info p.res{font-weight:400}
+/* ---------- chapter decks ---------- */
+.deck{position:relative}
+.deck-bar{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding-top:clamp(26px,4vw,44px)}
+.deck-lab{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.deck-title{font-family:'Outfit',sans-serif;font-weight:700;color:var(--mocha);font-size:1rem}
+.deck-ctl{margin-left:auto;display:flex;align-items:center;gap:10px}
+.deck-count{font-size:.82rem;font-weight:600;color:var(--mocha);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-btn,.deck-arrow{border:0;cursor:pointer;border-radius:999px;font:inherit;line-height:1;display:grid;place-items:center;transition:background .2s,opacity .2s,transform .2s}
+.deck-btn{width:38px;height:38px;background:transparent;color:var(--mocha);box-shadow:inset 0 0 0 1.5px var(--mocha);font-size:1rem}
+.deck-btn:hover{background:var(--mocha);color:var(--porcelain)}
+.deck-btn:disabled,.deck-arrow:disabled{opacity:.25;cursor:default;pointer-events:none}
+.deck-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.deck-track::-webkit-scrollbar{display:none}
+.deck-track > section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.deck-side{position:absolute;top:0;bottom:0;width:52px;z-index:6;pointer-events:none}
+.deck-side.l{left:max(6px,calc((100% - 1180px)/2 - 76px))}
+.deck-side.r{right:max(6px,calc((100% - 1180px)/2 - 76px))}
+.deck-arrow{position:sticky;top:var(--arrow-top,calc(50vh - 26px));margin-top:var(--arrow-top,calc(50vh - 26px));width:52px;height:52px;pointer-events:auto;background:var(--mocha);color:var(--porcelain);font-size:1.2rem;box-shadow:var(--shadow)}
+.deck-arrow:hover{background:var(--glacier);color:var(--mocha);transform:scale(1.06)}
+@media (max-width:1330px){.deck-arrow{width:44px;height:44px;opacity:.88}}
+@media (max-width:760px){.deck-side{display:none}.deck-title{display:none}}
+@media (max-width:640px){.index-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media (min-width:641px) and (max-width:1100px){.index-item .t{white-space:normal}}
+
+/* ---------- decks: fit one screen ---------- */
+.deck .project{padding:clamp(16px,2.4vw,28px) 0 clamp(28px,4vw,48px)}
+.deck[data-ch="ch2"] .project .grid{grid-template-columns:minmax(300px,1fr) 1.65fr}
+.deck[data-ch="ch2"] .project.flip .grid{grid-template-columns:1.65fr minmax(300px,1fr)}
+.deck[data-ch="ch2"] .info h4{margin-top:10px}
+.deck[data-ch="ch2"] .proof{margin-top:clamp(20px,3vw,32px)}
+/* ---------- motion ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--glacier);z-index:60;pointer-events:none}
+.visual.rv,.shot.rv,.browser.rv{overflow:hidden}
+.visual.rv img,.shot.rv img,.kv .visual img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.rv.in img,.rv.in .visual img{transform:none}
+.delta .bars s{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .25s}
+.delta .bars s + s{transition-delay:.45s}
+.delta.in .bars s{transform:none}
+.count{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.visual.rv img,.shot.rv img,.kv .visual img{transform:none;transition:none}.delta .bars s{transform:none;transition:none}#progress{display:none}}
+@media (max-width:980px){.deck[data-ch="ch2"] .project .grid,.deck[data-ch="ch3"] .project .grid,.deck[data-ch="ch2"] .project.flip .grid{grid-template-columns:1fr}}
+
+/* ---------- page 2: intro + highlights ---------- */
+.intro2{min-height:100svh;display:flex;align-items:center}
+.intro2 .about-grid{grid-template-columns:.95fr 1.35fr;align-items:center}
+.intro2 .portraits{max-width:300px;margin-top:18px}
+.hl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1.5px solid rgba(74,51,45,.2)}
+.hl-head h3{font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--mocha);font-weight:800}
+.hl-head span{font-size:.72rem;letter-spacing:.14em;font-weight:600;color:var(--muted)}
+.hl-side .stats{gap:14px}
+.hl-side .stat{padding:20px 20px 18px}
+.hl-side .stat .num{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.hl-side .stat .what{font-size:.86rem;margin:8px 0 3px}
+.hl-side .stat .where{font-size:.74rem;line-height:1.45}
+.skill3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+@media (max-width:980px){.intro2 .about-grid{grid-template-columns:1fr}.skill3{grid-template-columns:1fr}}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .about-grid,.chapter .wrap,.project .grid,.project.flip .grid{grid-template-columns:1fr}
@@ -476,12 +541,12 @@ a.r:hover{transform:translateX(4px)}
 </head>
 <body>
 
+<div id="progress" aria-hidden="true"></div>
 <nav class="top" id="nav">
   <div class="bar">
     <a href="#top" class="logo">Emma Dinh</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#highlights" class="hide-sm-x">Highlights</a></li>
       <li><a href="#work">Work</a></li>
       <li class="hide-sm"><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -495,19 +560,16 @@ a.r:hover{transform:translateX(4px)}
     <path d="M-80 640 C 180 420, 360 820, 600 560 S 980 160, 1280 380" stroke="#b2d4dd" stroke-width="120"/>
   </svg>
   <div class="wrap">
-    <span class="pill tag-top">Brand &amp; Product Marketing</span>
     <h1 class="display">PORTF<span class="loop">O</span>LIO</h1>
-    <div class="row">
-      <span class="pill">2022–2026 selected work</span>
-      <span class="pill">Emma Dinh · Đinh Thuỵ Vân Anh</span>
-    </div>
+    <p class="sig">Emma Đinh</p>
+    <p class="hook">I turn consumer insight into products people choose.</p>
     <p class="sub">New Product Development &nbsp;|&nbsp; Go-to-Market Strategy &nbsp;|&nbsp; Brand Positioning</p>
   </div>
   <a class="scroll-cue" href="#about">Scroll</a>
 </header>
 
 <!-- ============ ABOUT ============ -->
-<section class="slide about" id="about">
+<section class="slide about intro2" id="about">
   <svg class="swirl" viewBox="0 0 600 600" style="left:-180px;bottom:-200px;width:620px;height:620px" aria-hidden="true">
     <path d="M60 560 C 60 300, 300 300, 300 140 S 520 -20, 560 160" stroke="#b2d4dd" stroke-width="110"/>
   </svg>
@@ -518,59 +580,14 @@ a.r:hover{transform:translateX(4px)}
     <div class="rv">
       <h2>Hello!</h2>
       <p class="lead">I'm Emma. A creative thinker and a strategic do-er.</p>
-      <p>I'm a Brand &amp; Product Marketing professional with <b>4+ years across in-house and agency environments</b>, specializing in product development, brand positioning and go-to-market execution.</p>
-      <p>I combine consumer and market insights, creative strategy, commercial performance analysis and cross-functional project management to turn brand opportunities into measurable business outcomes, from the first research deck to a product that sells.</p>
+      <p>I'm a Brand &amp; Product Marketing professional with <b>4+ years across in-house and agency teams</b>, specializing in product development, brand positioning and go-to-market.</p>
+      <p>I dig into consumer, market and performance data to find actionable insights, then turn them into products, campaigns and decisions that grow revenue and profit.</p>
       <div class="portraits"><img src="assets/img/portrait-1.jpg" alt="Portrait of Emma Dinh" decoding="async"><img src="assets/img/portrait-2.jpg" alt="Emma Dinh in an áo dài at a temple gate" decoding="async"></div>
     </div>
-    <div class="about-cards rv">
-      <div class="card">
-        <h3>Brand &amp; Product</h3>
-        <ul class="dots">
-          <li>Brand positioning &amp; messaging</li>
-          <li>New product development</li>
-          <li>Consumer &amp; market insights</li>
-          <li>Integrated marketing comms</li>
-          <li>Creative strategy &amp; briefing</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Commercial</h3>
-        <ul class="dots">
-          <li>Go-to-market planning</li>
-          <li>Product launch management</li>
-          <li>Performance analysis</li>
-          <li>Cross-functional PM</li>
-          <li>Agency &amp; KOL/KOC mgmt</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Tools</h3>
-        <div class="tools">
-          <span class="tool">Meta Ads</span><span class="tool">AI tools</span><span class="tool">Canva</span><span class="tool">CapCut</span>
-          <span class="tool">Higgsfield</span><span class="tool">AWS QuickSight</span><span class="tool">Power BI</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Contact</h3>
-        <ul class="contact-list">
-          <li><a href="mailto:anhdtv.02@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>anhdtv.02@gmail.com</a></li>
-          <li><a href="https://linkedin.com/in/dinhthuyvananh" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg></span>dinhthuyvananh</a></li>
-          <li><a href="tel:+84775668123"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>+84 775 668 123</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HIGHLIGHTS ============ -->
-<section class="slide blue" id="highlights">
-  <div class="wrap">
-    <div class="section-title rv">
-      <h2>Career highlights</h2>
-      <p>Six numbers that sum up my work, from co-owning a product's P&amp;L to leading launches across seven markets.</p>
-    </div>
-    <div class="stats">
-      <div class="card stat rv"><div class="num">$288K+</div><div class="what">Gross revenue, Aug–Nov 2026</div><div class="where">6,901 units sold · product co-owner at Crossian</div></div>
+    <div class="hl-side">
+      <div class="hl-head rv"><h3>Career highlights</h3><span>2022–2026</span></div>
+      <div class="stats">
+      <div class="card stat rv"><div class="num">$414.11K</div><div class="what">Total product revenue, Crossian</div><div class="where">Incl. $288K+ gross &amp; 6,901 units in Aug–Nov 2026</div></div>
       <div class="card stat rv"><div class="num">+60%</div><div class="what">ROAS, from 1.5 to 2.4</div><div class="where">Funnel analysis &amp; pre-MOQ testing · Crossian</div></div>
       <div class="card stat rv"><div class="num">7</div><div class="what">Markets for 4 product launches</div><div class="where">3 agencies · 8–10 KOLs/month/market · Slimcase</div></div>
       <div class="card stat rv"><div class="num">83M</div><div class="what">Fanpage views, 7.9M reach</div><div class="where">+33.5% reach · 1.2M link clicks · Slimcase</div></div>
@@ -578,7 +595,10 @@ a.r:hover{transform:translateX(4px)}
       <div class="card stat rv"><div class="num">4</div><div class="what">Winning agency pitches</div><div class="where">First six months · Honda, Country Ma'am, Charm Resort</div></div>
     </div>
   </div>
+  </div>
 </section>
+
+
 
 <!-- ============ INDEX ============ -->
 <section class="slide" id="work">
@@ -601,38 +621,16 @@ a.r:hover{transform:translateX(4px)}
   <div class="wrap">
     <div class="big rv"><span class="n">01</span><h2>PRODUCT<br>&amp; GTM</h2></div>
     <div class="list rv">
-      <a class="pill" href="#crossian">Crossian · Launch to scale</a>
       <a class="pill" href="#crossian-ads">Crossian · Run the numbers</a>
+      <a class="pill" href="#crossian">Crossian · Launch to scale</a>
       <a class="pill" href="#gtm">Slimcase multi-market GTM</a>
     </div>
   </div>
 </section>
 
-<section class="project" id="crossian">
-  <div class="wrap grid">
-    <div class="info rv">
-      <h3>Launch to scale</h3>
-      <div class="meta"><span class="pill sm">Product &amp; GTM</span><span class="pill sm">Crossian</span><span class="pill sm">2026</span></div>
-      <h4>Challenge</h4>
-      <p>Take a new product from zero to profitable scale, and decide quickly which creatives and offers deserve budget before committing to a minimum order (MOQ).</p>
-      <h4>Insight</h4>
-      <p>Buyers decide in the first seconds of an ad: a clear, visual proof of the product's main benefit converts better than brand claims, so the USP has to be shown, not told.</p>
-      <h4>Strategy</h4>
-      <ul>
-            <li>Built positioning, USPs and GTM messaging from consumer insight and competitor analysis (FAB &amp; DPA).</li>
-            <li>Scripted and generated AI video ads (Higgsfield) to test many angles fast and cheaply.</li>
-            <li>Ran pre-MOQ tests on CTR, CPM, CVR and ROAS, then made scale / kill / iterate calls.</li>
-          </ul>
-    </div>
-    <div class="board">
-      <div class="ads rv"><figure class="shot"><img src="assets/img/crossian-1.jpg" alt="RevenaShape ad creative 1" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-2.jpg" alt="RevenaShape ad creative 2" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-3.jpg" alt="RevenaShape ad creative 3" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-4.jpg" alt="RevenaShape ad creative 4" loading="lazy" decoding="async"></figure></div>
-      <div class="browser rv"><span class="bar"><i></i><i></i><i></i><span>Content performance dashboard · RevenaShape 3.0</span></span><img src="assets/img/crossian-dash-3.jpg" alt="Content performance dashboard for RevenaShape 3.0: weekly revenue, orders, AOV and margin, with revenue by ads source" loading="lazy" decoding="async"></div>
-      <div class="figcap"><span>Weekly revenue, orders &amp; margin · revenue by ads source</span><span>25 Sep – 25 Nov 2026</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="project flip" id="crossian-ads">
+<div class="deck" data-ch="ch1" role="region" aria-roledescription="carousel" aria-label="Product &amp; GTM">
+  <div class="wrap deck-bar"><span class="deck-lab">01 · Product &amp; GTM</span><span class="deck-title"></span><span class="deck-ctl"><button class="deck-btn prev" type="button" aria-label="Previous project">←</button><span class="deck-count">1 / 3</span><button class="deck-btn next" type="button" aria-label="Next project">→</button></span></div>
+  <div class="deck-track"><section class="project" id="crossian-ads">
   <div class="wrap grid">
     <div class="info rv">
       <h3>Run the numbers</h3>
@@ -662,7 +660,29 @@ a.r:hover{transform:translateX(4px)}
     </div>
   </div>
 </section>
-
+<section class="project flip" id="crossian">
+  <div class="wrap grid">
+    <div class="info rv">
+      <h3>Launch to scale</h3>
+      <div class="meta"><span class="pill sm">Product &amp; GTM</span><span class="pill sm">Crossian</span><span class="pill sm">2026</span></div>
+      <h4>Challenge</h4>
+      <p>Take a new product from zero to profitable scale, and decide quickly which creatives and offers deserve budget before committing to a minimum order (MOQ).</p>
+      <h4>Insight</h4>
+      <p>Buyers decide in the first seconds of an ad: a clear, visual proof of the product's main benefit converts better than brand claims, so the USP has to be shown, not told.</p>
+      <h4>Strategy</h4>
+      <ul>
+            <li>Built positioning, USPs and GTM messaging from consumer insight and competitor analysis (FAB &amp; DPA).</li>
+            <li>Scripted and generated AI video ads (Higgsfield) to test many angles fast and cheaply.</li>
+            <li>Ran pre-MOQ tests on CTR, CPM, CVR and ROAS, then made scale / kill / iterate calls.</li>
+          </ul>
+    </div>
+    <div class="board">
+      <div class="ads rv"><figure class="shot"><img src="assets/img/crossian-1.jpg" alt="RevenaShape ad creative 1" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-2.jpg" alt="RevenaShape ad creative 2" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-3.jpg" alt="RevenaShape ad creative 3" loading="lazy" decoding="async"></figure><figure class="shot"><img src="assets/img/crossian-4.jpg" alt="RevenaShape ad creative 4" loading="lazy" decoding="async"></figure></div>
+      <div class="browser rv"><span class="bar"><i></i><i></i><i></i><span>Content performance dashboard · RevenaShape 3.0</span></span><img src="assets/img/crossian-dash-3.jpg" alt="Content performance dashboard for RevenaShape 3.0: weekly revenue, orders, AOV and margin, with revenue by ads source" loading="lazy" decoding="async"></div>
+      <div class="figcap"><span>Weekly revenue, orders &amp; margin · revenue by ads source</span><span>25 Sep – 25 Nov 2026</span></div>
+    </div>
+  </div>
+</section>
 <section class="project" id="gtm">
   <div class="wrap grid">
     <div class="info rv">
@@ -690,80 +710,52 @@ a.r:hover{transform:translateX(4px)}
     </div>
   </div>
 </section>
+  </div>
+  <div class="deck-side l"><button class="deck-arrow prev" type="button" aria-label="Previous project">←</button></div>
+  <div class="deck-side r"><button class="deck-arrow next" type="button" aria-label="Next project">→</button></div>
+</div>
 
 <section class="slide blue chapter" id="ch2">
   <div class="wrap">
     <div class="big rv"><span class="n">02</span><h2>LAUNCH<br>CAMPAIGNS</h2></div>
     <div class="list rv">
-      <a class="pill" href="#rex">Slimcase Rex</a>
       <a class="pill" href="#unique3">Slimcase Unique &amp; Sport X</a>
-      <a class="pill" href="#beyono">Beyono Sky</a>
+      <a class="pill" href="#rex">Slimcase Rex</a>
       <a class="pill" href="#wave">Honda Wave Alpha</a>
       <a class="pill" href="#vario">Honda Vario 160</a>
       <a class="pill" href="#coco">CoCo Dining “Ra Khơi”</a>
+      <a class="pill" href="#beyono">Beyono Sky</a>
     </div>
   </div>
 </section>
 
-<section class="project flip" id="rex">
-  <div class="wrap grid">
-    <div class="info rv">
-      <h3>Slimcase Rex</h3>
-      <div class="meta"><span class="pill sm">Product launch</span><span class="pill sm">iPhone 15 &amp; 16 Pro Max</span><span class="pill sm">Sep–Nov 2025</span></div>
-      <h4>Challenge</h4>
-      <p>Launch Rex, Slimcase's Kevlar case for iPhone 15 Pro Max and 16 Pro Max, and make a premium, technical product feel desirable, not just tough.</p>
-      <h4>Insight</h4>
-      <p>People who buy a rugged case don't want to look rugged. They want protection that disappears into a slim, premium feel, and an identity to match.</p>
-      <h4>Strategy</h4>
-      <ul>
-          <li>Developed the product concept (visual and message) across markets and platforms: website, Meta and e-commerce; led the team's content and creative production.</li>
-          <li>Positioned Rex as “Crafted for the Champion”: strength as a mindset.</li>
-          <li>Four proof points: original Kevlar (5× stronger than steel), Slimpact™ 2.0 with an aluminium frame (3 m drop), a Dark Metallic finish and a slim pocket fit.</li>
-          <li>Rolled out over three months, from the launch key visual to outdoor and everyday content.</li>
-        </ul>
-      <h4>Result</h4>
-      <p class="res">Launch post: 331 reactions, 116 comments and 8 shares.</p>
-      <a class="pill go-ext" href="https://slimcase.vn/products/op-lung-slimcase-rex-danh-cho-iphone-16-pro-max" target="_blank" rel="noopener">Product page ↗</a>
-    </div>
-    <div class="board">
-      <div class="visual rv c4 ar" style="--ar:2/3"><img src="assets/img/rex1-1.jpg" alt="Slimcase Rex key visual: Crafted for the Champion" loading="lazy" decoding="async"></div>
-      <div class="c2 stack fill"><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex1-2.jpg" alt="Kevlar texture detail" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex2-3.jpg" alt="Rex outdoors" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex3-3.jpg" alt="Rex on a bicycle" loading="lazy" decoding="async"></div></div>
-    </div>
-  </div>
-  <div class="wrap proof rv">
-    <div class="proof-h"><span class="pill sm">Published post</span><span class="src">Slimcase Vietnam · Facebook · 4 posts</span><span class="hint"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></span></div>
-    <div class="posts"><a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0269Fgsm5V6HEsFZ8ehMPJXV7cwa94NXoMEh8zNcbSkG6nFZ97TToQvzhuJSs7c69ql" target="_blank" rel="noopener" aria-label="Post on Facebook: SLIMCASE REX – Crafted for the Champion"><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>6 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SLIMCASE REX – Crafted for the Champion</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>331</b> reactions</span><span>116 comments</span><span>8 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid02iw13YijFR4EU1C9kqqpMzKdU7jpbwHhoAVJoHBogwkP46bd5FoXeD7t4mLS3TXAPl" target="_blank" rel="noopener" aria-label="Post on Facebook: Có người chọn an toàn, nhưng cũng có người khao khát chạm tới những chân trời mới."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>10 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Có người chọn an toàn, nhưng cũng có người khao khát chạm tới những chân trời mới.</span><span class="pm lh" style="grid-template-columns:repeat(3,1fr);grid-template-rows:0.666fr 0.333fr;aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>160</b> reactions</span><span>23 comments</span></span></a>
-<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid028TURn5Hbu1YrEyBm32ZNtpkjsFDci7ZZjgo2UDCQJ7bHi1PBDrKJ4Ha5FfqXq1gJl" target="_blank" rel="noopener" aria-label="Post on Facebook: Đừng để nỗi lo rơi vỡ điện thoại che mờ những khoảnh khắc đáng nhớ."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>12 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Đừng để nỗi lo rơi vỡ điện thoại che mờ những khoảnh khắc đáng nhớ.</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>76</b> reactions</span><span>17 comments</span></span></a>
-<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0TDCyysM3tbZvjeCtgFcjxeR4GYs7qhf67eLXNTyKgBPYQagGdYy6C56Z5tvatGYRl" target="_blank" rel="noopener" aria-label="Post on Facebook: Ốp lưng nặng nề, cồng kềnh là điều tối kỵ của những người theo đuổi hiệu suất."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>23 Oct 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Ốp lưng nặng nề, cồng kềnh là điều tối kỵ của những người theo đuổi hiệu suất.</span><span class="pm lv" style="grid-template-columns:0.666fr 0.334fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex5-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>11</b> reactions</span><span>12 comments</span><span>1 shares</span></span></a></div>
-  </div>
-</section>
-
-<section class="project" id="unique3">
+<div class="deck" data-ch="ch2" role="region" aria-roledescription="carousel" aria-label="Launch campaigns">
+  <div class="wrap deck-bar"><span class="deck-lab">02 · Launch campaigns</span><span class="deck-title"></span><span class="deck-ctl"><button class="deck-btn prev" type="button" aria-label="Previous project">←</button><span class="deck-count">1 / 6</span><button class="deck-btn next" type="button" aria-label="Next project">→</button></span></div>
+  <div class="deck-track"><section class="project" id="unique3">
   <div class="wrap grid">
     <div class="info rv">
       <h3>Unique &amp; Sport X</h3>
       <div class="meta"><span class="pill sm">Launch campaigns</span><span class="pill sm">Slimcase</span><span class="pill sm">2024–2025</span></div>
       <h4>Challenge</h4>
-      <p>Make each launch stand out in a crowded phone case feed: the Unique series (Unique 3 in 2024, Unique for iPhone 17 in 2025) and Sport X, a sportier line with stronger protection.</p>
+      <p>Make each launch stand out in a crowded phone case feed: the Unique series (2024–2025) and Sport X, a sportier, tougher line.</p>
       <h4>Insight</h4>
-      <p>Phone cases are bought on how they look in the hand. Showing the product in motion and in real life beats flat product shots.</p>
+      <p>Cases are bought on how they look in the hand, so show them in motion and in real life.</p>
       <h4>Strategy</h4>
       <ul>
-          <li><b>Unique:</b> started the photoshoot concept and a 3D motion film, planned and ran the multi-platform rollout, coordinated production.</li>
-          <li><b>Sport X:</b> helped shape the concept, proposed the tagline “Không ngại va chạm” and the content plan.</li>
+          <li><b>Unique:</b> photoshoot concept, 3D motion film, multi-platform rollout and production.</li>
+          <li><b>Sport X:</b> concept, the tagline “Không ngại va chạm” and the content plan.</li>
         </ul>
       <h4>Result</h4>
-      <p class="res">Unique 3 was a major contributor to the brand's highest profit of 2024. The 2025 Unique launch post drew 1.3K reactions and 1.3K comments; the Sport X launch reached 125% of its pre-order KPI.</p>
+      <p class="res">Unique 3 drove the brand's highest profit of 2024. The 2025 Unique launch post drew 1.3K reactions and 1.3K comments; Sport X reached 125% of its pre-order KPI.</p>
     </div>
     <div class="board">
       <div class="kpis rv"><div class="card kpi"><div class="v">12.1M</div><div class="d">Views <span class="up">+25.2%</span></div></div><div class="card kpi"><div class="v">1.8M</div><div class="d">Reach <span class="up">+48.5%</span></div></div><div class="card kpi"><div class="v">13K</div><div class="d">Interactions <span class="up">+14.7%</span></div></div></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/uni1-1.jpg" alt="Slimcase Unique key visual" loading="lazy" decoding="async"></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/uni2-3.jpg" alt="Unique lifestyle shot" loading="lazy" decoding="async"></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/uni4-2.jpg" alt="Unique 3 studio shoot" loading="lazy" decoding="async"></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/spo1-1.jpg" alt="Sport X key visual" loading="lazy" decoding="async"></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/spo1-3.jpg" alt="Sport X studio shoot" loading="lazy" decoding="async"></div>
-      <div class="visual rv c2 ar" style="--ar:1"><img src="assets/img/spo2-2.jpg" alt="Sport X street style" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/uni1-1.jpg" style="object-position:50% 0" alt="Slimcase Unique key visual" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/uni2-3.jpg" alt="Unique lifestyle shot" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/uni4-2.jpg" alt="Unique 3 studio shoot" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/spo1-1.jpg" alt="Sport X key visual" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/spo1-3.jpg" alt="Sport X studio shoot" loading="lazy" decoding="async"></div>
+      <div class="visual rv c2 ar" style="--ar:5/4"><img src="assets/img/spo2-2.jpg" alt="Sport X street style" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div class="wrap proof rv">
@@ -781,57 +773,54 @@ a.r:hover{transform:translateX(4px)}
 <a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid02zjpZdMNLvKhyRViEqo15utr3wFjR1oumW8Vq5BcAoPqMZ1DoQXXCPc74i1AHtEeal" target="_blank" rel="noopener" aria-label="Post on Facebook: Phong độ không chỉ nằm ở body, mà còn ở chiếc ốp bạn chọn."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>14 Oct 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Phong độ không chỉ nằm ở body, mà còn ở chiếc ốp bạn chọn.</span><span class="pm lv" style="grid-template-columns:0.800fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.133"><span class="pi"><img src="assets/img/spo4-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/spo4-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/spo4-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/spo4-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>21</b> reactions</span><span>22 comments</span></span></a></div>
   </div>
 </section>
-
-<section class="project flip" id="beyono">
+<section class="project flip" id="rex">
   <div class="wrap grid">
     <div class="info rv">
-      <h3>Beyono Sky</h3>
-      <div class="meta"><span class="pill sm">Product launch</span><span class="pill sm">Volleyball footwear</span><span class="pill sm">Feb–May 2024</span></div>
+      <h3>Slimcase Rex</h3>
+      <div class="meta"><span class="pill sm">Product launch</span><span class="pill sm">iPhone 15 &amp; 16 Pro Max</span><span class="pill sm">Sep–Nov 2025</span></div>
       <h4>Challenge</h4>
-      <p>Launch Sky, Beyono's new volleyball shoe, and earn credibility next to global sport brands on a local brand's budget.</p>
+      <p>Make Rex, a Kevlar case for iPhone 15 &amp; 16 Pro Max, feel premium and desirable, not just tough.</p>
       <h4>Insight</h4>
-      <p>Players trust players. A national athlete's real journey makes a local shoe believable faster than any spec sheet.</p>
+      <p>Rugged-case buyers don't want to look rugged: they want protection that feels slim and premium.</p>
       <h4>Strategy</h4>
       <ul>
-          <li>Wrote the concept and execution plan for the launch.</li>
-          <li>Built the story around volleyball athlete Quản Trọng Nghĩa: a “coming soon” teaser for 13.05, then a documentary-style reel.</li>
-          <li>Five shooting concepts and moodboards for the campaign photos; feature posts that turn the tech into on-court benefits.</li>
-          <li>Kept the page alive around the launch with Orca colourway and Beyono team stories.</li>
+          <li>Led the concept, visuals and creative production across website, Meta and e-commerce.</li>
+          <li>Positioned Rex as “Crafted for the Champion”, backed by four proof points: Kevlar, Slimpact™ 2.0, Dark Metallic finish, slim fit.</li>
+          <li>Three-month rollout, from launch key visual to outdoor and everyday content.</li>
         </ul>
+      <h4>Result</h4>
+      <p class="res">Launch post: 331 reactions, 116 comments and 8 shares.</p>
+      <a class="pill go-ext" href="https://slimcase.vn/products/op-lung-slimcase-rex-danh-cho-iphone-16-pro-max" target="_blank" rel="noopener">Product page ↗</a>
     </div>
     <div class="board">
-      <div class="visual rv c4 ar" style="--ar:2/3"><img src="assets/img/sky3-1.jpg" alt="Beyono Sky White key visual" loading="lazy" decoding="async"></div>
-      <div class="c2 stack fill"><div class="visual rv ar" style="--ar:1"><img src="assets/img/sky4-2.jpg" alt="Beyono Sky outsole feature" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/orca2-2.jpg" alt="Beyono Orca Green key visual" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/ppl1-3.jpg" alt="Beyono team at work" loading="lazy" decoding="async"></div></div>
+      <div class="visual rv c3 ar" style="--ar:2/3"><img src="assets/img/rex1-1.jpg" alt="Slimcase Rex key visual: Crafted for the Champion" loading="lazy" decoding="async"></div>
+      <div class="c3 stack fill"><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex1-2.jpg" alt="Kevlar texture detail" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex2-3.jpg" alt="Rex outdoors" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/rex3-3.jpg" alt="Rex on a bicycle" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
   <div class="wrap proof rv">
-    <div class="proof-h"><span class="pill sm">Published post</span><span class="src">Beyono Việt Nam · Facebook · 6 posts</span><span class="hint"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></span></div>
-    <div class="posts"><a class="post" href="https://www.facebook.com/reel/464326709451370" target="_blank" rel="noopener" aria-label="Reel on Facebook: [Coming soon 13.05] Beyono × VĐV Quản Trọng Nghĩa – một “bầu trời” khí chất sắp lộ diện"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">[Coming soon 13.05] Beyono × VĐV Quản Trọng Nghĩa – một “bầu trời” khí chất sắp lộ diện</span><span class="pm l1" style="aspect-ratio:1.780"><span class="pi"><img src="assets/img/sky1-1.jpg" style="object-position:22% 50%" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>154</b> reactions</span><span>10 comments</span></span></a>
-<a class="post" href="https://www.facebook.com/reel/358283180580629" target="_blank" rel="noopener" aria-label="Reel on Facebook: Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng</span><span class="pm l1" style="aspect-ratio:0.800"><span class="pi"><img src="assets/img/sky2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>381</b> reactions</span><span>13 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0xevgLDmzeT4MaaSn6y4w73kXj63iri35qk2Ch7oVr3Kk8qMiTnEMhnaMizkeXULXl" target="_blank" rel="noopener" aria-label="Post on Facebook: SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>16 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>254</b> reactions</span><span>18 comments</span></span></a>
-<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid02bQhzgJCiRQUXwjUZ9gHE38C1RgaSC67AN38sqmGAgozB8iLL3HmXkXT8RDrNeVkGl" target="_blank" rel="noopener" aria-label="Post on Facebook: BEYONO SKY: Tính năng độc quyền, toả sáng độc nhất"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>23 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">BEYONO SKY: Tính năng độc quyền, toả sáng độc nhất</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky4-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>38</b> reactions</span><span>9 comments</span></span></a>
-<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0soAUhLZTTFJtHikTG4MJ1Te3N3YZB7ehwdmTBh9Wwx67zqDP1He4htik7fYfhxPul" target="_blank" rel="noopener" aria-label="Post on Facebook: BEYONO TEAM – Nỗ lực để tốt hơn mỗi ngày"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>25 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">BEYONO TEAM – Nỗ lực để tốt hơn mỗi ngày</span><span class="pm l5" style="grid-template-rows:0.500fr 0.222fr;aspect-ratio:1.386"><span class="pi"><img src="assets/img/ppl1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-4.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-5.jpg" alt="" loading="lazy" decoding="async"><span class="more">+14</span></span></span><span class="pf"><span><b>46</b> reactions</span><span>3 comments</span><span>11 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid02H3ULoUX173Vtezxeb12ZJoNVuzWzszHeeECbVzQX4KmazoZ3VNH9Qgfbw9jtXgqrl" target="_blank" rel="noopener" aria-label="Post on Facebook: ORCA GREEN – Bật nhẹ tênh, chuyền ăn ý"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>23 Feb 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">ORCA GREEN – Bật nhẹ tênh, chuyền ăn ý</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/orca2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>31</b> reactions</span><span>10 comments</span><span>1 shares</span></span></a></div>
+    <div class="proof-h"><span class="pill sm">Published post</span><span class="src">Slimcase Vietnam · Facebook · 4 posts</span><span class="hint"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></span></div>
+    <div class="posts"><a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0269Fgsm5V6HEsFZ8ehMPJXV7cwa94NXoMEh8zNcbSkG6nFZ97TToQvzhuJSs7c69ql" target="_blank" rel="noopener" aria-label="Post on Facebook: SLIMCASE REX – Crafted for the Champion"><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>6 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SLIMCASE REX – Crafted for the Champion</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex1-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>331</b> reactions</span><span>116 comments</span><span>8 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid02iw13YijFR4EU1C9kqqpMzKdU7jpbwHhoAVJoHBogwkP46bd5FoXeD7t4mLS3TXAPl" target="_blank" rel="noopener" aria-label="Post on Facebook: Có người chọn an toàn, nhưng cũng có người khao khát chạm tới những chân trời mới."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>10 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Có người chọn an toàn, nhưng cũng có người khao khát chạm tới những chân trời mới.</span><span class="pm lh" style="grid-template-columns:repeat(3,1fr);grid-template-rows:0.666fr 0.333fr;aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex2-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>160</b> reactions</span><span>23 comments</span></span></a>
+<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid028TURn5Hbu1YrEyBm32ZNtpkjsFDci7ZZjgo2UDCQJ7bHi1PBDrKJ4Ha5FfqXq1gJl" target="_blank" rel="noopener" aria-label="Post on Facebook: Đừng để nỗi lo rơi vỡ điện thoại che mờ những khoảnh khắc đáng nhớ."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>12 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Đừng để nỗi lo rơi vỡ điện thoại che mờ những khoảnh khắc đáng nhớ.</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>76</b> reactions</span><span>17 comments</span></span></a>
+<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0TDCyysM3tbZvjeCtgFcjxeR4GYs7qhf67eLXNTyKgBPYQagGdYy6C56Z5tvatGYRl" target="_blank" rel="noopener" aria-label="Post on Facebook: Ốp lưng nặng nề, cồng kềnh là điều tối kỵ của những người theo đuổi hiệu suất."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>23 Oct 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Ốp lưng nặng nề, cồng kềnh là điều tối kỵ của những người theo đuổi hiệu suất.</span><span class="pm lv" style="grid-template-columns:0.666fr 0.334fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/rex5-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/rex5-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>11</b> reactions</span><span>12 comments</span><span>1 shares</span></span></a></div>
   </div>
 </section>
-
 <section class="project" id="wave">
   <div class="wrap grid">
     <div class="info rv">
       <h3>Honda Wave Alpha</h3>
       <div class="meta"><span class="pill sm">Launch campaign</span><span class="pill sm">Golden Coin Digital</span><span class="pill sm">2023</span></div>
       <h4>Challenge</h4>
-      <p>Win the pitch for the new Honda Wave Alpha launch and its classic special edition, then make the campaign perform on social with Gen Z.</p>
+      <p>Win the pitch for the new Wave Alpha and its classic special edition, then make it perform with Gen Z on social.</p>
       <h4>Insight</h4>
-      <p>For everyday riders, a motorbike is a reliable partner in daily life, not a status symbol, so the story should live in real, everyday moments.</p>
+      <p>For everyday riders a motorbike is a reliable partner, not a status symbol, so the story lives in everyday moments.</p>
       <h4>Strategy</h4>
       <ul>
-          <li>Researched market trends, competitors and the Gen Z audience.</li>
-          <li>Turned insight into a “modern retro” concept and key messages for the special edition.</li>
-          <li>Built the campaign framework, content pillars, the detailed social plan and demo creative posts.</li>
+          <li>Researched trends, competitors and the Gen Z audience.</li>
+          <li>Built a “modern retro” concept, key messages, content pillars and the social plan with demo posts.</li>
         </ul>
       <h4>Result</h4>
-      <p class="res">Winning pitch: the brand ran the social content as proposed. Over 100% of committed KPIs; the classic edition post reached 10.1K reactions and 497 comments.</p>
+      <p class="res">Pitch won and run as proposed, above 100% of committed KPIs. Classic edition post: 10.1K reactions and 497 comments.</p>
     </div>
     <div class="board">
       <figure class="shot rv plan" style=""><img src="assets/img/plan-wave.jpg" alt="Honda Wave Alpha special edition proposal: content roadmap and selected pages" loading="lazy" decoding="async"></figure>
@@ -850,24 +839,22 @@ a.r:hover{transform:translateX(4px)}
 <a class="post" href="https://www.facebook.com/HondaVietnam/posts/pfbid02ayb7CSyT48BNnJonER5xiNwMjPrUVDL1wxEYodLNuqkJnDfYAoSYes3JCB9VoADSl" target="_blank" rel="noopener" aria-label="Post on Facebook: Back to school, lái Wave Alpha cực cool!"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>16 Aug 2023 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Back to school, lái Wave Alpha cực cool!</span><span class="pm lh" style="grid-template-columns:repeat(3,1fr);grid-template-rows:0.667fr 0.254fr;aspect-ratio:1.086"><span class="pi"><img src="assets/img/wav4-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/wav4-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/wav4-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/wav4-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>300</b> reactions</span><span>35 comments</span><span>51 shares</span></span></a></div>
   </div>
 </section>
-
 <section class="project flip" id="vario">
   <div class="wrap grid">
     <div class="info rv">
       <h3>Honda Vario 160</h3>
       <div class="meta"><span class="pill sm">Launch campaign</span><span class="pill sm">× HIEUTHUHAI</span><span class="pill sm">Golden Coin Digital</span><span class="pill sm">2022–2023</span></div>
       <h4>Challenge</h4>
-      <p>Launch the Honda Vario 160 across three stages: pre-launch, launch and post-launch.</p>
+      <p>Launch the Vario 160 across pre-launch, launch and post-launch.</p>
       <h4>Insight</h4>
-      <p>Young urban buyers follow artists more than ads. The right ambassador opens the conversation that brand posts can't.</p>
+      <p>Young urban buyers follow artists more than ads; the right ambassador starts the conversation.</p>
       <h4>Strategy</h4>
       <ul>
-          <li>Researched the market and proposed a 3-stage digital framework: rumour, teasing, launch.</li>
-          <li>Proposed HIEUTHUHAI as brand ambassador.</li>
-          <li>Planned fanpage and third-party activity (communities, KOLs, news), minigames, PR and event promotion.</li>
+          <li>Proposed a 3-stage digital framework (rumour, teasing, launch) and HIEUTHUHAI as ambassador.</li>
+          <li>Planned fanpage and third-party activity (communities, KOLs, news), minigames, PR and events.</li>
         </ul>
       <h4>Result</h4>
-      <p class="res">Pitch won and executed. The ambassador reel drew 10K reactions and 991 comments; the photo minigame 5.1K reactions and 700 shares.</p>
+      <p class="res">Pitch won and executed. Ambassador reel: 10K reactions, 991 comments; photo minigame: 5.1K reactions, 700 shares.</p>
     </div>
     <div class="board">
       <figure class="shot rv plan dark" style=""><img src="assets/img/plan-vario.jpg" alt="Honda Vario 160 launch proposal: all twelve pages" loading="lazy" decoding="async"></figure>
@@ -885,23 +872,22 @@ a.r:hover{transform:translateX(4px)}
 <a class="post" href="https://www.facebook.com/HondaVietnam/posts/pfbid0Fk1TKRFoC8uP1GQ3GGkFSJ9KdfgPqtPp7uTR622DCXR7WJhPUho4BtYHqS89id4dl" target="_blank" rel="noopener" aria-label="Post on Facebook: 2 bước bật chất kiêu hãnh ngày Valentine từ Ngô Hải Nam!"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>13 Feb 2023 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">2 bước bật chất kiêu hãnh ngày Valentine từ Ngô Hải Nam!</span><span class="pm lv" style="grid-template-columns:0.666fr 0.312fr;grid-template-rows:repeat(3,1fr);aspect-ratio:0.978"><span class="pi"><img src="assets/img/var5-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/var5-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/var5-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/var5-4.jpg" alt="" loading="lazy" decoding="async"><span class="more">+2</span></span></span><span class="pf"><span><b>285</b> reactions</span><span>179 comments</span><span>97 shares</span></span></a></div>
   </div>
 </section>
-
 <section class="project" id="coco">
   <div class="wrap grid">
     <div class="info rv">
       <h3>CoCo Dining “Ra Khơi”</h3>
       <div class="meta"><span class="pill sm">F&amp;B · Menu launch</span><span class="pill sm">Sailing Off</span><span class="pill sm">2024</span></div>
       <h4>Challenge</h4>
-      <p>Launch a new tasting menu for CoCo Complex (Michelin-selected CoCo Dining, CoCo Grill and CoCo Bar) and keep its premium positioning.</p>
+      <p>Launch a new tasting menu for CoCo Complex (Michelin-selected CoCo Dining, Grill and Bar) and keep it premium.</p>
       <h4>Insight</h4>
       <p>At this level, diners pay for the story behind each ingredient as much as for the dish.</p>
       <h4>Strategy</h4>
       <ul>
-          <li>Interviewed the chefs and researched ingredient origins, local and international.</li>
-          <li>Wrote a story concept for each course, from Departure to Catching Light, turning culinary ideas into brand narratives.</li>
-          <li>Supported the photoshoots and owned content across all three brands.</li>
+          <li>Interviewed the chefs and researched ingredient origins.</li>
+          <li>Wrote a story for each course, from Departure to Catching Light.</li>
+          <li>Supported the shoots and owned content across all three brands.</li>
         </ul>
-          </div>
+    </div>
     <div class="board">
       <figure class="shot rv plan" style=""><img src="assets/img/plan-coco.jpg" alt="Ra Khơi (Sailing Off) menu launch plan: chapter introduction and story pages for each course" loading="lazy" decoding="async"></figure>
       <div class="figcap"><span>“Ra Khơi” · Sailing Off menu launch plan</span><span>CoCo Dining · 2024</span></div>
@@ -915,51 +901,50 @@ a.r:hover{transform:translateX(4px)}
 <a class="post" href="https://www.instagram.com/reel/C5vf5orhSjh/" target="_blank" rel="noopener" aria-label="Reel on Instagram: Filleting fish: a culinary art that demands focus and precision"><span class="ph-h"><span class="av" style="--c:#1d1c1a">C</span><span class="who"><b>cocodining.sgn</b><small>14 Apr 2024 · Instagram reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Filleting fish: a culinary art that demands focus and precision</span><span class="pm l1" style="aspect-ratio:0.800"><span class="pi"><img src="assets/img/coco1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span>Reel on Instagram</span></span></a></div>
   </div>
 </section>
+<section class="project flip" id="beyono">
+  <div class="wrap grid">
+    <div class="info rv">
+      <h3>Beyono Sky</h3>
+      <div class="meta"><span class="pill sm">Product launch</span><span class="pill sm">Volleyball footwear</span><span class="pill sm">Feb–May 2024</span></div>
+      <h4>Challenge</h4>
+      <p>Launch Sky, Beyono's volleyball shoe, and earn credibility next to global sport brands on a local budget.</p>
+      <h4>Insight</h4>
+      <p>Players trust players: a national athlete's real journey sells a local shoe faster than any spec sheet.</p>
+      <h4>Strategy</h4>
+      <ul>
+          <li>Launch concept and plan built around athlete Quản Trọng Nghĩa: a 13.05 teaser, then a documentary-style reel.</li>
+          <li>Five shoot concepts with moodboards; feature posts turning tech into on-court benefits.</li>
+          <li>Kept momentum with the Orca colourway and Beyono team stories.</li>
+        </ul>
+    </div>
+    <div class="board">
+      <div class="visual rv c3 ar" style="--ar:2/3"><img src="assets/img/sky3-1.jpg" alt="Beyono Sky White key visual" loading="lazy" decoding="async"></div>
+      <div class="c3 stack fill"><div class="visual rv ar" style="--ar:1"><img src="assets/img/sky4-2.jpg" alt="Beyono Sky outsole feature" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/orca2-2.jpg" alt="Beyono Orca Green key visual" loading="lazy" decoding="async"></div><div class="visual rv ar" style="--ar:1"><img src="assets/img/ppl1-3.jpg" alt="Beyono team at work" loading="lazy" decoding="async"></div></div>
+    </div>
+  </div>
+  <div class="wrap proof rv">
+    <div class="proof-h"><span class="pill sm">Published post</span><span class="src">Beyono Việt Nam · Facebook · 6 posts</span><span class="hint"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></span></div>
+    <div class="posts"><a class="post" href="https://www.facebook.com/reel/464326709451370" target="_blank" rel="noopener" aria-label="Reel on Facebook: [Coming soon 13.05] Beyono × VĐV Quản Trọng Nghĩa – một “bầu trời” khí chất sắp lộ diện"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">[Coming soon 13.05] Beyono × VĐV Quản Trọng Nghĩa – một “bầu trời” khí chất sắp lộ diện</span><span class="pm l1" style="aspect-ratio:1.780"><span class="pi"><img src="assets/img/sky1-1.jpg" style="object-position:22% 50%" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>154</b> reactions</span><span>10 comments</span></span></a>
+<a class="post" href="https://www.facebook.com/reel/358283180580629" target="_blank" rel="noopener" aria-label="Reel on Facebook: Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng</span><span class="pm l1" style="aspect-ratio:0.800"><span class="pi"><img src="assets/img/sky2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>381</b> reactions</span><span>13 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0xevgLDmzeT4MaaSn6y4w73kXj63iri35qk2Ch7oVr3Kk8qMiTnEMhnaMizkeXULXl" target="_blank" rel="noopener" aria-label="Post on Facebook: SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>16 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>254</b> reactions</span><span>18 comments</span></span></a>
+<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid02bQhzgJCiRQUXwjUZ9gHE38C1RgaSC67AN38sqmGAgozB8iLL3HmXkXT8RDrNeVkGl" target="_blank" rel="noopener" aria-label="Post on Facebook: BEYONO SKY: Tính năng độc quyền, toả sáng độc nhất"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>23 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">BEYONO SKY: Tính năng độc quyền, toả sáng độc nhất</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky4-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky4-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>38</b> reactions</span><span>9 comments</span></span></a>
+<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0soAUhLZTTFJtHikTG4MJ1Te3N3YZB7ehwdmTBh9Wwx67zqDP1He4htik7fYfhxPul" target="_blank" rel="noopener" aria-label="Post on Facebook: BEYONO TEAM – Nỗ lực để tốt hơn mỗi ngày"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>25 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">BEYONO TEAM – Nỗ lực để tốt hơn mỗi ngày</span><span class="pm l5" style="grid-template-rows:0.500fr 0.222fr;aspect-ratio:1.386"><span class="pi"><img src="assets/img/ppl1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-4.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/ppl1-5.jpg" alt="" loading="lazy" decoding="async"><span class="more">+14</span></span></span><span class="pf"><span><b>46</b> reactions</span><span>3 comments</span><span>11 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid02H3ULoUX173Vtezxeb12ZJoNVuzWzszHeeECbVzQX4KmazoZ3VNH9Qgfbw9jtXgqrl" target="_blank" rel="noopener" aria-label="Post on Facebook: ORCA GREEN – Bật nhẹ tênh, chuyền ăn ý"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>23 Feb 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">ORCA GREEN – Bật nhẹ tênh, chuyền ăn ý</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/orca2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/orca2-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>31</b> reactions</span><span>10 comments</span><span>1 shares</span></span></a></div>
+  </div>
+</section>
+  </div>
+  <div class="deck-side l"><button class="deck-arrow prev" type="button" aria-label="Previous project">←</button></div>
+  <div class="deck-side r"><button class="deck-arrow next" type="button" aria-label="Next project">→</button></div>
+</div>
 
 <section class="slide blue chapter" id="ch3">
   <div class="wrap">
     <div class="big rv"><span class="n">03</span><h2>BRAND<br>PLANNING</h2></div>
     <div class="list rv">
-      <a class="pill" href="#hyggee">Hyggee</a>
-      <a class="pill" href="#dmp">DMP Agency</a>
       <a class="pill" href="#bigbike">Honda BigBike</a>
       <a class="pill" href="#countryma">Country Ma'am</a>
-    </div>
-  </div>
-</section>
-
-<section class="project" id="hyggee">
-  <div class="wrap grid">
-    <div class="info rv">
-      <h3>Hyggee</h3>
-      <div class="meta"><span class="pill sm">Brand &amp; TikTok</span><span class="pill sm">2023</span></div>
-      <h4>Challenge</h4>
-      <p>Build a brand and a TikTok channel from scratch.</p>
-      <h4>Strategy</h4>
-      <p>Research, customer profiling, brand concept (“True beauty, true happiness”) and TikTok video plan.</p>
-      <h4>Result</h4>
-      <p class="res">Brand story and channel playbook delivered.</p>
-    </div>
-    <div class="board">
-      <div class="ps rv"><figure><img src="assets/slides/hyggee-05.jpg" alt="Brand concept &amp; key message" loading="lazy" decoding="async" draggable="false"><figcaption>Brand concept &amp; key message</figcaption></figure><figure><img src="assets/slides/hyggee-07.jpg" alt="Campaign roadmap" loading="lazy" decoding="async" draggable="false"><figcaption>Campaign roadmap</figcaption></figure><figure><img src="assets/slides/hyggee-04.jpg" alt="Target audience" loading="lazy" decoding="async" draggable="false"><figcaption>Target audience</figcaption></figure></div>
-    </div>
-  </div>
-</section>
-
-<section class="project flip" id="dmp">
-  <div class="wrap grid">
-    <div class="info rv">
-      <h3>DMP Agency</h3>
-      <div class="meta"><span class="pill sm">Branding · B2B</span><span class="pill sm">2024</span></div>
-      <h4>Challenge</h4>
-      <p>Give a B2B agency one consistent voice across digital channels.</p>
-      <h4>Strategy</h4>
-      <p>Owned the content guideline proposals and helped build the full brand book and digital guidelines.</p>
-      <h4>Result</h4>
-      <p class="res">Brand book and digital guideline completed.</p>
-    </div>
-    <div class="board">
-      <div class="ps one rv"><figure><img src="assets/img/dmp.jpg" alt="DMP brand book and digital guideline mockups" loading="lazy" decoding="async"><figcaption>Brand book &amp; digital guideline</figcaption></figure></div>
+      <a class="pill" href="#hyggee">Hyggee</a>
+      <a class="pill" href="#dmp">DMP Agency</a>
     </div>
   </div>
 </section>
@@ -1000,21 +985,59 @@ a.r:hover{transform:translateX(4px)}
   </div>
 </section>
 
-<section class="slide blue chapter" id="ch4">
-  <div class="wrap">
-    <div class="big rv"><span class="n">04</span><h2>SOCIAL<br>MEDIA</h2></div>
-    <div class="list rv">
-      <a class="pill" href="#fanpage">Slimcase fanpage</a>
-      <a class="pill" href="#kol">KOL / KOC &amp; agencies</a>
-      <a class="pill" href="#shoot">Slimcase photoshoot</a>
+<section class="project" id="hyggee">
+  <div class="wrap grid">
+    <div class="info rv">
+      <h3>Hyggee</h3>
+      <div class="meta"><span class="pill sm">Brand &amp; TikTok</span><span class="pill sm">2023</span></div>
+      <h4>Challenge</h4>
+      <p>Build a brand and a TikTok channel from scratch.</p>
+      <h4>Strategy</h4>
+      <p>Research, customer profiling, brand concept (“True beauty, true happiness”) and TikTok video plan.</p>
+      <h4>Result</h4>
+      <p class="res">Brand story and channel playbook delivered.</p>
+    </div>
+    <div class="board">
+      <div class="ps rv"><figure><img src="assets/slides/hyggee-05.jpg" alt="Brand concept &amp; key message" loading="lazy" decoding="async" draggable="false"><figcaption>Brand concept &amp; key message</figcaption></figure><figure><img src="assets/slides/hyggee-07.jpg" alt="Campaign roadmap" loading="lazy" decoding="async" draggable="false"><figcaption>Campaign roadmap</figcaption></figure><figure><img src="assets/slides/hyggee-04.jpg" alt="Target audience" loading="lazy" decoding="async" draggable="false"><figcaption>Target audience</figcaption></figure></div>
     </div>
   </div>
 </section>
 
-<section class="project" id="fanpage">
+<section class="project flip" id="dmp">
   <div class="wrap grid">
     <div class="info rv">
-      <h3>Fanpage Management</h3>
+      <h3>DMP Agency</h3>
+      <div class="meta"><span class="pill sm">Branding · B2B</span><span class="pill sm">2024</span></div>
+      <h4>Challenge</h4>
+      <p>Give a B2B agency one consistent voice across digital channels.</p>
+      <h4>Strategy</h4>
+      <p>Owned the content guideline proposals and helped build the full brand book and digital guidelines.</p>
+      <h4>Result</h4>
+      <p class="res">Brand book and digital guideline completed.</p>
+    </div>
+    <div class="board">
+      <div class="ps one rv"><figure><img src="assets/img/dmp.jpg" alt="DMP brand book and digital guideline mockups" loading="lazy" decoding="async"><figcaption>Brand book &amp; digital guideline</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide blue chapter" id="ch4">
+  <div class="wrap">
+    <div class="big rv"><span class="n">04</span><h2>SOCIAL<br>MEDIA</h2></div>
+    <div class="list rv">
+      <a class="pill" href="#fanpage">Social Media Management</a>
+      <a class="pill" href="#kol">Influencer &amp; Agency Management</a>
+      <a class="pill" href="#shoot">Media Production</a>
+    </div>
+  </div>
+</section>
+
+<div class="deck" data-ch="ch4" role="region" aria-roledescription="carousel" aria-label="Social media">
+  <div class="wrap deck-bar"><span class="deck-lab">04 · Social media</span><span class="deck-title"></span><span class="deck-ctl"><button class="deck-btn prev" type="button" aria-label="Previous project">←</button><span class="deck-count">1 / 3</span><button class="deck-btn next" type="button" aria-label="Next project">→</button></span></div>
+  <div class="deck-track"><section class="project" id="fanpage">
+  <div class="wrap grid">
+    <div class="info rv">
+      <h3>Social Media Management</h3>
       <div class="meta"><span class="pill sm">Social media</span><span class="pill sm">Slimcase · Facebook &amp; Instagram</span><span class="pill sm">2024–2025</span></div>
       <h4>Challenge</h4>
       <p>Lead the social presence of Vietnam's No.1 phone case brand and grow reach, engagement and traffic month after month.</p>
@@ -1048,7 +1071,7 @@ a.r:hover{transform:translateX(4px)}
 <section class="project flip" id="kol">
   <div class="wrap grid">
     <div class="info rv">
-      <h3>Creators &amp; Agencies</h3>
+      <h3>Influencer &amp; Agency Management</h3>
       <div class="meta"><span class="pill sm">KOL / KOC</span><span class="pill sm">3 agencies</span><span class="pill sm">7 markets</span></div>
       <h4>Challenge</h4>
       <p>Run 8–10 creator collaborations per month in every market, through 3 agencies (KOC booking, PR, production), on brand and on budget.</p>
@@ -1079,7 +1102,7 @@ a.r:hover{transform:translateX(4px)}
 <section class="project" id="shoot">
   <div class="wrap grid">
     <div class="info rv">
-      <h3>Slimcase Photoshoot</h3>
+      <h3>Media Production</h3>
       <div class="meta"><span class="pill sm">Project lead</span><span class="pill sm">Slimcase</span><span class="pill sm">2024</span></div>
       <h4>Challenge</h4>
       <p>Lead a large shoot with models from I Am Model Search 2022 and a crew of more than 20.</p>
@@ -1095,32 +1118,27 @@ a.r:hover{transform:translateX(4px)}
     </div>
   </div>
 </section>
+  </div>
+  <div class="deck-side l"><button class="deck-arrow prev" type="button" aria-label="Previous project">←</button></div>
+  <div class="deck-side r"><button class="deck-arrow next" type="button" aria-label="Next project">→</button></div>
+</div>
 
 <section class="slide blue chapter" id="ch5">
   <div class="wrap">
     <div class="big rv"><span class="n">05</span><h2>CONTENT<br>CREATION</h2></div>
     <div class="list rv">
-      <a class="pill" href="#posts">Social posts</a>
       <a class="pill" href="#ai">AI creative production</a>
+      <a class="pill" href="#posts">Social posts</a>
+      <a class="pill" href="#script">Script writing</a>
       <a class="pill" href="#seo">SEO content</a>
       <a class="pill" href="#pr">PR articles</a>
-      <a class="pill" href="#script">Script writing</a>
     </div>
   </div>
 </section>
 
-<section class="slide" id="posts">
-  <div class="wrap">
-    <div class="section-title rv"><h2>Social posts</h2><p>Concepts, copy and visual direction for brand pages across four industries, from launch posts to always-on content. Two of the strongest posts from each.</p></div>
-    <div class="sp-grid"><div class="sp"><div class="sp-h"><span class="pill sm">01 · Motorbike</span><b>Honda Việt Nam</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/HondaVietnam/posts/pfbid0CQVGzHsA7yhVNb37T1NdLBQ7thH42gY6KXCUoN1TaY8vii8rV7HQYytXPW6Qz3P9l" target="_blank" rel="noopener" aria-label="Post on Facebook: Wave Alpha phiên bản cổ điển hoàn toàn mới: ngược dòng thời gian về với chiếc xe số huyền thoại"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>29 Sep 2023 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Wave Alpha phiên bản cổ điển hoàn toàn mới: ngược dòng thời gian về với chiếc xe số huyền thoại</span><span class="pm l1" style="aspect-ratio:1.000"><span class="pi"><img src="assets/img/wav8-1.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>10,109</b> reactions</span><span>497 comments</span><span>127 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/reel/1290146594914580" target="_blank" rel="noopener" aria-label="Reel on Facebook: HIEUTHUHAI bảo rằng nay anh ấy đã khác, vì…?"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>Dec 2022 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">HIEUTHUHAI bảo rằng nay anh ấy đã khác, vì…?</span><span class="pm l1" style="aspect-ratio:1.780"><span class="pi"><img src="assets/img/var0-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>10K</b> reactions</span><span>991 comments</span><span>299 shares</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">02 · F&amp;B</span><b>P'ti Saigon · Le Corto</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/ptisaigon/posts/pfbid0q1eExpwtETtAukDu8qkGPzyG71snFL8MSdwF2k6WvDJB7nuBRcraUyqHarNnGEYQl" target="_blank" rel="noopener" aria-label="Post on Facebook: P&#x27;ti Saigon"><span class="ph-h"><span class="av" style="--c:#b0803f">P</span><span class="who"><b>P&#x27;ti Saigon</b><small>Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap"></span><span class="pm l1" style="aspect-ratio:0.997"><span class="pi"><img src="assets/img/fnb-pti.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span>Post on Facebook</span></span></a>
-<a class="post" href="https://www.facebook.com/LeCorto/posts/pfbid0THuQK45ZVMhXNxoBN1unxvJhPYoYLKftirsoZ6ngctd8GYSEftuKK5BR7S9LALyMl" target="_blank" rel="noopener" aria-label="Post on Facebook: Le Corto"><span class="ph-h"><span class="av" style="--c:#2f3b2c">L</span><span class="who"><b>Le Corto</b><small>Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap"></span><span class="pm l1" style="aspect-ratio:1.003"><span class="pi"><img src="assets/img/fnb-lecorto.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span>Post on Facebook</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">03 · Tech accessories</span><b>Slimcase</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0J5eWm8dtE8aExCXTMTEQUp9cdZPmn595MayLwwtoyQ8eCQMUwxri512cRo5JaK96l" target="_blank" rel="noopener" aria-label="Post on Facebook: Chính thức ra mắt Slimcase Unique dành cho iPhone 17 Pro &amp; Pro Max"><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>18 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Chính thức ra mắt Slimcase Unique dành cho iPhone 17 Pro &amp; Pro Max</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/uni1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>1.3K</b> reactions</span><span>1.3K comments</span><span>43 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid02jDAUmUnnyYkhLQLPdsPB4Mk7D8HmL3DnCqpcp3x3hXVhsPjhkmXBapuyGZYnoPgHl" target="_blank" rel="noopener" aria-label="Post on Facebook: Mỗi chi tiết là một dấu ấn."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>7 Nov 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Mỗi chi tiết là một dấu ấn.</span><span class="pm lg" style="aspect-ratio:1"><span class="pi"><img src="assets/img/uni3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>834</b> reactions</span><span>342 comments</span><span>21 shares</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">04 · Fashion &amp; sport</span><b>Beyono</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/reel/358283180580629" target="_blank" rel="noopener" aria-label="Reel on Facebook: Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng</span><span class="pm l1" style="aspect-ratio:0.800"><span class="pi"><img src="assets/img/sky2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>381</b> reactions</span><span>13 shares</span></span></a>
-<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0xevgLDmzeT4MaaSn6y4w73kXj63iri35qk2Ch7oVr3Kk8qMiTnEMhnaMizkeXULXl" target="_blank" rel="noopener" aria-label="Post on Facebook: SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>16 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>254</b> reactions</span><span>18 comments</span></span></a></div></div></div>
-  </div>
-</section>
-
-<section class="project flip" id="ai">
+<div class="deck" data-ch="ch5" role="region" aria-roledescription="carousel" aria-label="Content creation">
+  <div class="wrap deck-bar"><span class="deck-lab">05 · Content creation</span><span class="deck-title"></span><span class="deck-ctl"><button class="deck-btn prev" type="button" aria-label="Previous project">←</button><span class="deck-count">1 / 5</span><button class="deck-btn next" type="button" aria-label="Next project">→</button></span></div>
+  <div class="deck-track"><section class="project" id="ai">
   <div class="wrap grid">
     <div class="info rv">
       <h3>AI Creative Production</h3>
@@ -1139,8 +1157,23 @@ a.r:hover{transform:translateX(4px)}
     </div>
   </div>
 </section>
-
-<section class="project" id="seo">
+<section class="slide" id="posts">
+  <div class="wrap">
+    <div class="section-title rv"><h2>Social posts</h2><p>Concepts, copy and visual direction for brand pages across four industries, from launch posts to always-on content. Two of the strongest posts from each.</p></div>
+    <div class="sp-grid"><div class="sp"><div class="sp-h"><span class="pill sm">01 · Motorbike</span><b>Honda Việt Nam</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/HondaVietnam/posts/pfbid0CQVGzHsA7yhVNb37T1NdLBQ7thH42gY6KXCUoN1TaY8vii8rV7HQYytXPW6Qz3P9l" target="_blank" rel="noopener" aria-label="Post on Facebook: Wave Alpha phiên bản cổ điển hoàn toàn mới: ngược dòng thời gian về với chiếc xe số huyền thoại"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>29 Sep 2023 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Wave Alpha phiên bản cổ điển hoàn toàn mới: ngược dòng thời gian về với chiếc xe số huyền thoại</span><span class="pm l1" style="aspect-ratio:1.000"><span class="pi"><img src="assets/img/wav8-1.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>10,109</b> reactions</span><span>497 comments</span><span>127 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/reel/1290146594914580" target="_blank" rel="noopener" aria-label="Reel on Facebook: HIEUTHUHAI bảo rằng nay anh ấy đã khác, vì…?"><span class="ph-h"><span class="av" style="--c:#b3242b">H</span><span class="who"><b>Honda Việt Nam</b><small>Dec 2022 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">HIEUTHUHAI bảo rằng nay anh ấy đã khác, vì…?</span><span class="pm l1" style="aspect-ratio:1.780"><span class="pi"><img src="assets/img/var0-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>10K</b> reactions</span><span>991 comments</span><span>299 shares</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">02 · F&amp;B</span><b>P'ti Saigon · Le Corto</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/ptisaigon/posts/pfbid0q1eExpwtETtAukDu8qkGPzyG71snFL8MSdwF2k6WvDJB7nuBRcraUyqHarNnGEYQl" target="_blank" rel="noopener" aria-label="Post on Facebook: P&#x27;ti Saigon"><span class="ph-h"><span class="av" style="--c:#b0803f">P</span><span class="who"><b>P&#x27;ti Saigon</b><small>Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap"></span><span class="pm l1" style="aspect-ratio:0.997"><span class="pi"><img src="assets/img/fnb-pti.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span>Post on Facebook</span></span></a>
+<a class="post" href="https://www.facebook.com/LeCorto/posts/pfbid0THuQK45ZVMhXNxoBN1unxvJhPYoYLKftirsoZ6ngctd8GYSEftuKK5BR7S9LALyMl" target="_blank" rel="noopener" aria-label="Post on Facebook: Le Corto"><span class="ph-h"><span class="av" style="--c:#2f3b2c">L</span><span class="who"><b>Le Corto</b><small>Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap"></span><span class="pm l1" style="aspect-ratio:1.003"><span class="pi"><img src="assets/img/fnb-lecorto.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span>Post on Facebook</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">03 · Tech accessories</span><b>Slimcase</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid0J5eWm8dtE8aExCXTMTEQUp9cdZPmn595MayLwwtoyQ8eCQMUwxri512cRo5JaK96l" target="_blank" rel="noopener" aria-label="Post on Facebook: Chính thức ra mắt Slimcase Unique dành cho iPhone 17 Pro &amp; Pro Max"><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>18 Sep 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Chính thức ra mắt Slimcase Unique dành cho iPhone 17 Pro &amp; Pro Max</span><span class="pm lv" style="grid-template-columns:0.666fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.000"><span class="pi"><img src="assets/img/uni1-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni1-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>1.3K</b> reactions</span><span>1.3K comments</span><span>43 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/slimcase.vn/posts/pfbid02jDAUmUnnyYkhLQLPdsPB4Mk7D8HmL3DnCqpcp3x3hXVhsPjhkmXBapuyGZYnoPgHl" target="_blank" rel="noopener" aria-label="Post on Facebook: Mỗi chi tiết là một dấu ấn."><span class="ph-h"><span class="av" style="--c:#1c2836">S</span><span class="who"><b>Slimcase Vietnam</b><small>7 Nov 2025 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Mỗi chi tiết là một dấu ấn.</span><span class="pm lg" style="aspect-ratio:1"><span class="pi"><img src="assets/img/uni3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/uni3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>834</b> reactions</span><span>342 comments</span><span>21 shares</span></span></a></div></div><div class="sp"><div class="sp-h"><span class="pill sm">04 · Fashion &amp; sport</span><b>Beyono</b></div><div class="sp-posts"><a class="post" href="https://www.facebook.com/reel/358283180580629" target="_blank" rel="noopener" aria-label="Reel on Facebook: Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>May 2024 · Facebook reel</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">Quản Trọng Nghĩa × Beyono: đam mê mãnh liệt, khát khao truyền cảm hứng</span><span class="pm l1" style="aspect-ratio:0.800"><span class="pi"><img src="assets/img/sky2-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="play" aria-hidden="true"></span></span><span class="pf"><span><b>381</b> reactions</span><span>13 shares</span></span></a>
+<a class="post" href="https://www.facebook.com/BeyonobrandVietNam/posts/pfbid0xevgLDmzeT4MaaSn6y4w73kXj63iri35qk2Ch7oVr3Kk8qMiTnEMhnaMizkeXULXl" target="_blank" rel="noopener" aria-label="Post on Facebook: SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu"><span class="ph-h"><span class="av" style="--c:#c8202a">B</span><span class="who"><b>Beyono Việt Nam</b><small>16 May 2024 · Facebook post</small></span><span class="go" aria-hidden="true">↗</span></span><span class="cap">SKY WHITE – Khơi dậy đam mê, tự tin quyết đấu</span><span class="pm lv" style="grid-template-columns:0.670fr 0.333fr;grid-template-rows:repeat(3,1fr);aspect-ratio:1.003"><span class="pi"><img src="assets/img/sky3-1.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-2.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-3.jpg" alt="" loading="lazy" decoding="async"></span><span class="pi"><img src="assets/img/sky3-4.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="pf"><span><b>254</b> reactions</span><span>18 comments</span></span></a></div></div></div>
+  </div>
+</section>
+<section class="slide" id="script">
+  <div class="wrap">
+    <div class="section-title rv"><h2>Script writing</h2><p>Outside of marketing, I write for the screen: concepts, full scripts and shot lists, plus support on set.</p></div>
+    <div class="tcards"><article class="card tcard rv"><a class="thumb" href="https://www.youtube.com/watch?v=ysC3_0nZPPk" target="_blank" rel="noopener" aria-label="Watch Về Quê Có Gì Vui"><img src="assets/img/yt-vequecogivui.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Tet short film · 2025</span><h3>“Về Quê Có Gì Vui”</h3><p class="sm">Duy Khánh's Lunar New Year film with well-known Vietnamese artists. Co-wrote three scenes with the production team.</p><div class="kpi" style="padding:14px 0 0"><div class="v">2.8M</div><div class="d">YouTube views</div></div></article><article class="card tcard rv"><a class="thumb" href="https://www.youtube.com/watch?v=BIuxNujc0lo" target="_blank" rel="noopener" aria-label="Watch Điều Chưa Nói"><img src="assets/img/yt-dieuchuanoi.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Music video · 2021</span><h3>“Điều Chưa Nói”</h3><p class="sm">With Winno, Linh Cáo, Quỳnh Lương and Vũ Khang. Lead screenwriter: concept, full script, shot list.</p><div class="kpi" style="padding:14px 0 0"><div class="v">13.3K</div><div class="d">YouTube views</div></div></article><article class="card tcard rv"><a class="thumb" href="https://www.facebook.com/reel/472771654621927" target="_blank" rel="noopener" aria-label="Watch Tích Cực"><img src="assets/img/yt-tichcuc.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Let's On Air 2022</span><h3>“Tích Cực”</h3><p class="sm">Short film screened at the finale and awards night. Full script and shot list; support on set.</p><div class="kpi" style="padding:14px 0 0"><div class="v">19K+</div><div class="d">Facebook views</div></div></article></div>
+  </div>
+</section>
+<section class="project flip" id="seo">
   <div class="wrap grid">
     <div class="info rv">
       <h3>SEO Content</h3>
@@ -1162,25 +1195,49 @@ a.r:hover{transform:translateX(4px)}
     </div>
   </div>
 </section>
-
 <section class="slide blue" id="pr">
   <div class="wrap">
     <div class="section-title rv"><h2>PR articles</h2><p>Brand stories placed in national news and business media: written to read as editorial while carrying the brand's key message.</p></div>
     <div class="tcards"><article class="card tcard rv"><a class="thumb" href="https://cafebiz.vn/bung-no-huong-vi-moi-la-voi-thuong-hieu-banh-quy-ban-chay-nhat-nhat-ban-17622122216170834.chn" target="_blank" rel="noopener" aria-label="Read the Country Ma'am article"><img src="assets/img/pr-cafebiz.jpg" alt="" loading="lazy" decoding="async"></a><span class="label">CafeBiz · Dec 2022</span><h3>Country Ma'am</h3><p class="hl">“Bùng nổ hương vị mới lạ với thương hiệu bánh quy bán chạy nhất Nhật Bản”</p><p class="sm">Market launch of Japan’s best-selling cookie brand in Vietnam.</p><a class="lnk" href="https://cafebiz.vn/bung-no-huong-vi-moi-la-voi-thuong-hieu-banh-quy-ban-chay-nhat-nhat-ban-17622122216170834.chn" target="_blank" rel="noopener">Read the article ↗</a></article><article class="card tcard rv"><a class="thumb" href="https://kenh14.vn/luot-vision-nhap-hoc-nhan-qua-chat-nhat-truong-20221021164542113.chn" target="_blank" rel="noopener" aria-label="Read the Honda Vision article"><img src="assets/img/pr-kenh14.jpg" alt="" loading="lazy" decoding="async"></a><span class="label">Kenh14 · Oct 2022</span><h3>Honda Vision</h3><p class="hl">“Lướt Vision nhập học, nhận quà chất nhất trường”</p><p class="sm">Back-to-school promotion for Honda Vision, written for a student audience.</p><a class="lnk" href="https://kenh14.vn/luot-vision-nhap-hoc-nhan-qua-chat-nhat-truong-20221021164542113.chn" target="_blank" rel="noopener">Read the article ↗</a></article><article class="card tcard rv"><a class="thumb" href="https://tienphong.vn/mot-thuong-hieu-op-lung-tao-khac-biet-nho-rd-khong-chay-theo-xu-huong-thi-truong-post1773545.tpo" target="_blank" rel="noopener" aria-label="Read the Slimcase article"><img src="assets/img/pr-tienphong.jpg" alt="" loading="lazy" decoding="async"></a><span class="label">Tiền Phong · Aug 2025</span><h3>Slimcase</h3><p class="hl">“Một thương hiệu ốp lưng tạo khác biệt nhờ R&amp;D, không chạy theo xu hướng thị trường”</p><p class="sm">Brand story: R&amp;D over trends and flash sales.</p><a class="lnk" href="https://tienphong.vn/mot-thuong-hieu-op-lung-tao-khac-biet-nho-rd-khong-chay-theo-xu-huong-thi-truong-post1773545.tpo" target="_blank" rel="noopener">Read the article ↗</a></article></div>
   </div>
 </section>
-
-<section class="slide" id="script">
-  <div class="wrap">
-    <div class="section-title rv"><h2>Script writing</h2><p>Outside of marketing, I write for the screen: concepts, full scripts and shot lists, plus support on set.</p></div>
-    <div class="tcards"><article class="card tcard rv"><a class="thumb" href="https://www.youtube.com/watch?v=ysC3_0nZPPk" target="_blank" rel="noopener" aria-label="Watch Về Quê Có Gì Vui"><img src="assets/img/yt-vequecogivui.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Tet short film · 2025</span><h3>“Về Quê Có Gì Vui”</h3><p class="sm">Duy Khánh's Lunar New Year film with well-known Vietnamese artists. Co-wrote three scenes with the production team.</p><div class="kpi" style="padding:14px 0 0"><div class="v">2.8M</div><div class="d">YouTube views</div></div></article><article class="card tcard rv"><a class="thumb" href="https://www.youtube.com/watch?v=BIuxNujc0lo" target="_blank" rel="noopener" aria-label="Watch Điều Chưa Nói"><img src="assets/img/yt-dieuchuanoi.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Music video · 2021</span><h3>“Điều Chưa Nói”</h3><p class="sm">With Winno, Linh Cáo, Quỳnh Lương and Vũ Khang. Lead screenwriter: concept, full script, shot list.</p><div class="kpi" style="padding:14px 0 0"><div class="v">13.3K</div><div class="d">YouTube views</div></div></article><article class="card tcard rv"><a class="thumb" href="https://www.facebook.com/reel/472771654621927" target="_blank" rel="noopener" aria-label="Watch Tích Cực"><img src="assets/img/yt-tichcuc.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a><span class="label">Let's On Air 2022</span><h3>“Tích Cực”</h3><p class="sm">Short film screened at the finale and awards night. Full script and shot list; support on set.</p><div class="kpi" style="padding:14px 0 0"><div class="v">19K+</div><div class="d">Facebook views</div></div></article></div>
   </div>
-</section>
+  <div class="deck-side l"><button class="deck-arrow prev" type="button" aria-label="Previous project">←</button></div>
+  <div class="deck-side r"><button class="deck-arrow next" type="button" aria-label="Next project">→</button></div>
+</div>
 
-<!-- ============ SKILLS ============ -->
 <section class="slide blue" id="skills">
   <div class="wrap">
     <div class="section-title rv"><h2>Skills &amp; certifications</h2><p>Full work history is in the CV.</p></div>
+    <div class="skill3">
+      <div class="card rv">
+        <h3>Brand &amp; Product</h3>
+        <ul class="dots">
+          <li>Brand positioning &amp; messaging</li>
+          <li>New product development</li>
+          <li>Consumer &amp; market insights</li>
+          <li>Integrated marketing comms</li>
+          <li>Creative strategy &amp; briefing</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Commercial</h3>
+        <ul class="dots">
+          <li>Go-to-market planning</li>
+          <li>Product launch management</li>
+          <li>Performance analysis</li>
+          <li>Cross-functional PM</li>
+          <li>Agency &amp; KOL/KOC mgmt</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Tools</h3>
+        <div class="tools">
+          <span class="tool">Meta Ads</span><span class="tool">AI tools</span><span class="tool">Canva</span><span class="tool">CapCut</span>
+          <span class="tool">Higgsfield</span><span class="tool">AWS QuickSight</span><span class="tool">Power BI</span>
+        </div>
+      </div>
+    </div>
     <div class="two">
       <div class="card rv">
         <h3>Education</h3>
@@ -1270,6 +1327,67 @@ lb.querySelector('.next').addEventListener('click', () => show(idx + 1));
 lb.querySelector('figure').addEventListener('click', e => { if (e.target.tagName !== 'IMG') close(); });
 addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(idx + 1); else if (e.key === 'ArrowLeft') show(idx - 1);
   else if (e.key === 'Tab') { const f = [...lb.querySelectorAll('button')]; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
+// chapter decks: slide sideways, scroll on to the next chapter
+const decks = [...document.querySelectorAll('.deck')].map(d => {
+  const track = d.querySelector('.deck-track'), slides = [...track.children];
+  const ch = document.getElementById(d.dataset.ch);
+  const names = slides.map(sl => { const a = ch && ch.querySelector(`.list a[href="#${sl.id}"]`); return a ? a.textContent : ((sl.querySelector('h3,h2') || {}).textContent || ''); });
+  const st = { d, track, slides, i: 0 };
+  const fit = () => { const h = slides[st.i].offsetHeight; track.style.height = h + 'px'; d.style.setProperty('--arrow-top', Math.round(Math.min(innerHeight / 2, (h + 90) / 2) - 26) + 'px'); };
+  const paint = () => {
+    d.querySelector('.deck-count').textContent = `${st.i + 1} / ${slides.length}`;
+    d.querySelector('.deck-title').textContent = names[st.i];
+    d.querySelectorAll('.prev').forEach(b => b.disabled = st.i === 0);
+    d.querySelectorAll('.next').forEach(b => b.disabled = st.i === slides.length - 1);
+    slides.forEach((sl, k) => { sl.toggleAttribute('inert', k !== st.i); if (k === st.i) sl.querySelectorAll('.rv').forEach(e => e.classList.add('in')); });
+    fit();
+  };
+  st.go = (k, smooth = true) => {
+    st.i = Math.max(0, Math.min(slides.length - 1, k));
+    track.scrollTo({ left: st.i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    paint();
+    const top = d.getBoundingClientRect().top;
+    if (top < 0) scrollTo({ top: scrollY + top - 70, behavior: smooth ? 'smooth' : 'auto' });
+  };
+  d.querySelectorAll('.prev').forEach(b => b.addEventListener('click', () => st.go(st.i - 1)));
+  d.querySelectorAll('.next').forEach(b => b.addEventListener('click', () => st.go(st.i + 1)));
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== st.i) { st.i = k; paint(); } }, 90); }, { passive: true });
+  const ro = new ResizeObserver(fit); slides.forEach(sl => ro.observe(sl)); addEventListener('resize', () => { track.scrollLeft = st.i * track.clientWidth; fit(); });
+  slides.forEach(sl => sl.querySelectorAll('img').forEach(im => im.addEventListener('load', fit)));
+  paint(); return st;
+});
+// links to a project (chapter pills, hash) open the right slide
+const openHash = (id, smooth) => { const el = document.getElementById(id); if (!el) return false;
+  const st = decks.find(x => x.slides.includes(el)); if (!st) return false;
+  st.go(st.slides.indexOf(el), false);
+  scrollTo({ top: scrollY + st.d.getBoundingClientRect().top - 70, behavior: smooth ? 'smooth' : 'auto' }); return true; };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+  if (!el || !el.closest('.deck-track')) return; e.preventDefault(); openHash(id, true); setTimeout(() => history.replaceState(null, '', '#' + id), 900); });
+if (location.hash) addEventListener('load', () => openHash(location.hash.slice(1), false));
+// arrow keys move the deck that fills the screen
+addEventListener('keydown', e => { if (document.querySelector('.lb.open') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const st = decks.find(x => { const r = x.d.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; });
+  if (st) { e.preventDefault(); st.go(st.i + (e.key === 'ArrowRight' ? 1 : -1)); } });
+// motion: stagger, count-up numbers, replay when a slide opens, reading progress
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.board, .kpis, .stats, .tcards, .posts-grid, .about-cards').forEach(g => [...g.querySelectorAll(':scope .rv, :scope > .card')].forEach((el, k) => { el.style.transitionDelay = Math.min(k * 80, 480) + 'ms'; }));
+const countUp = el => { if (still) return; const raw = el.dataset.raw || el.textContent; el.dataset.raw = raw;
+  const m = raw.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/); if (!m || /→/.test(raw)) return;
+  const end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+  const fmt = v => { let t = v.toFixed(dec); if (comma) t = Number(t).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); return m[1] + t + m[3]; };
+  const t0 = performance.now(), dur = 1100; el.classList.add('count');
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(end * e); if (p < 1) requestAnimationFrame(step); else el.textContent = raw; };
+  requestAnimationFrame(step); };
+const nums = [...document.querySelectorAll('.kpi .v, .stat .num, .tcard .v')];
+const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
+nums.forEach(n => cio.observe(n));
+decks.forEach(st => { const base = st.go; st.go = (k, smooth) => { const prev = st.i; base(k, smooth); if (st.i === prev || still) return;
+  const sl = st.slides[st.i]; sl.querySelectorAll('.rv').forEach(e => e.classList.remove('in')); void sl.offsetWidth;
+  setTimeout(() => { sl.querySelectorAll('.rv').forEach(e => e.classList.add('in')); sl.querySelectorAll('.kpi .v, .stat .num, .tcard .v').forEach(countUp); }, 40); }; });
+const bar = document.getElementById('progress');
+const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+addEventListener('scroll', prog, { passive: true }); prog();
 // safety net: anything already scrolled past is shown
 addEventListener('scroll', () => document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) el.classList.add('in'); }), { passive: true });
 
